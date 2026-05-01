@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Include Leaflet CSS */
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    @apply bg-background text-slate-300 antialiased overflow-hidden selection:bg-primary/30 selection:text-white;
+  }
+}
+
+@layer utilities {
+  .saas-panel {
+    @apply bg-panel border border-panel-border rounded-xl shadow-lg relative overflow-hidden;
+  }
+  
+  /* Minimal Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 hover:bg-slate-500 rounded-full transition-colors;
+  }
+}
+
+/* Customizing Leaflet dark mode */
+.leaflet-container {
+    background: #0f172a !important;
+    font-family: 'Inter', sans-serif;
+}
+.leaflet-layer,
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out,
+.leaflet-control-attribution {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+pyttsx3
+gTTS
+scikit-learn
+numpy
+openai
+python-dotenv
+twilio
