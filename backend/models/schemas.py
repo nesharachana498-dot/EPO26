@@ -7,6 +7,8 @@ class RiskInput(BaseModel):
     heart_rate: Optional[int] = 75
     speed: float # km/h
     audio_db: float # ambient noise level
+    lat: Optional[float] = 12.9716
+    lng: Optional[float] = 77.5946
 
 class ToneInput(BaseModel):
     audio_pitch: float

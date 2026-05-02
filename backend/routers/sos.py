@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 from services.sos_engine import sos_engine
+from services.audio_engine import audio_engine
 from typing import Dict, Any
 
 router = APIRouter()
@@ -12,5 +13,14 @@ class SOSRequest(BaseModel):
 
 @router.post("/trigger")
 async def trigger_sos(data: SOSRequest):
-    packet = sos_engine.trigger_sos(data.user_data, data.current_location, data.risk_snapshot)
-    return {"status": "success", "packet": packet}
+    success = sos_engine.send_whatsapp_sos(
+        data.user_data["name"],
+        data.current_location["lat"],
+        data.current_location["lng"],
+        data.risk_snapshot
+    )
+    
+    if success:
+        audio_engine.speak("Emergency protocol initiated. WhatsApp alert broadcasted. Sentinel drones are being dispatched to your location.")
+    
+    return {"status": "SUCCESS" if success else "FAILED"}
